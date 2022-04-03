@@ -13,4 +13,4 @@
 | 11.| Use Ansible to install an apt-package. | [07](https://github.com/Ptsoares/SYS265Final/wiki/07:-mgmt02#rvtm-11) |                                                                                              
 | 12.| Use Ansible to install a yum package.    | [07](https://github.com/Ptsoares/SYS265Final/wiki/07:-mgmt02#rvtm-12) |                                                                                              
 | 13.| Use Ansible to add a new Linux local user can be an SSH user or one with a password.    | [07](https://github.com/Ptsoares/SYS265Final/wiki/07:-mgmt02#rvtm-13) |                                                                                              
-| 14.| Use Ansible to add a new Windows domain user.                                                                                                                                                                          |                                                                                                                             |
+| 14.| Use Ansible to add a new Windows domain user. | [07](https://github.com/Ptsoares/SYS265Final/wiki/07:-mgmt02#rvtm-14) |
