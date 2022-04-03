@@ -12,4 +12,4 @@ Following this, set IP addresses for the interfaces. In this instance, `em0`s IP
 
 Before proceeding to this section, do the [basic configuration for wks01](https://github.com/Ptsoares/SYS265Final/wiki/04:-Configuring-wks01). 
 
-Navigate to the IP address of the firewall in a browser (`172.16.1.2` in this example) and log into pfSense using default credentials. Use the setup wizard prompts to change the following settings: hostname (`fw01` as an example), domain (`group5.local` as an example), set Primary DNS Server to `8.8.8.8` and uncheck "Block RFC1918 Private Networks". While in the setup wizard, you **can** change the login password, but it is not necessary for this simulation.
+Navigate to the IP address of the firewall in a browser (`172.16.1.2` in this example) and log into pfSense using default credentials. Use the setup wizard prompts to change the following settings: hostname (`fw01` for example), domain (`group5.local` for example), set Primary DNS Server to `8.8.8.8` and uncheck "Block RFC1918 Private Networks". While in the setup wizard, you **can** change the login password, but it is not necessary for this simulation.
