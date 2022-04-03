@@ -9,5 +9,6 @@ Keep the first two fields with the network adapter information as they are, and 
  
 From the main window, select "Change Hostname" and enter the desired hostname. Make sure to append the domain (using the same one as in network settings) to the hostname. You will be prompted to restart the computer, as well as be asked to specify domain user credentials to join the domain. Once these steps are completed and the computer restarts, test the internet connectivity using `ping` commands. 
  
+On mgmt01, navigate to the Server Manager and right-click on "ad01". Select "DNS Manager", and then select the domain in the sidebar. In the large window, right-click in a blank area and select "Add an A (AAAA) record". In the window that populates, enter the hostname in the first entry box, and the IP further down. Ensure that the checkbox is selected to create an associated PTR record before saving the changes. Click "done" when finished adding hosts.  
 
 ## RVTM 2
