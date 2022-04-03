@@ -6,7 +6,7 @@ Turn the virtual machine on, and make sure it is wired. The first network adapte
 
 Start by assigning interfaces. The first interface should be the WAN, or `em0`, and the second interface should be the LAN, or 'em1'. While configuring this, do not enable VLANs. 
 
-Following this, set IP addresses for the interfaces. In this instance, `em0`s IP address should be `10.0.17.XXX`, substituting "XXX" for the assigned value. `em1`'s IP address should be `172.16.1.2/24`. Neither interface should be configured with DHCP, and do not revert to HTTP. Additionally, do not configure IPv6. 
+Following this, set IP addresses for the interfaces. In this instance, `em0`s IP address should be `10.0.17.XXX`, substituting "XXX" for the assigned value. `em1`s IP address should be `172.16.1.2/24`. Neither interface should be configured with DHCP, and do not revert to HTTP. Additionally, do not configure IPv6. 
 
 ## pfSense Configuration
 
