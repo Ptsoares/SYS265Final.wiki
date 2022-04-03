@@ -1,1 +1,7 @@
 Welcome to the SYS265Final wiki!
+
+On the sidebar located to the right of this window, there is a separate page for each of the machines involved in this network. Each page will include the configuration process and when applicable, additional documentation. 
+ 
+Apart from the machine-based pages, there is also an RVTM (Requirements Verification Traceability Matrix) page that outlines the necessary requirements as well as the tests utilized to prove said requirements are met.
+
+This project was jointly completed by Max Braylyan, Micah Kezar, and Parker Soares
