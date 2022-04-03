@@ -1,5 +1,5 @@
 ## Initial Access
-
+Power on the VM, and ensure that the virtual wiring is set to the LAN as opposed to the WAN. Wait for the console to finish loading, and then log in with default credentials.
 ## Network configuration
 With sudo privileges or as root: 
 
