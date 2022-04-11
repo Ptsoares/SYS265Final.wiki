@@ -37,7 +37,21 @@ firewall-cmd --reload
 List the firewall rules to check if the port was added:
 ```
 firewall-cmd --list-all
+``` 
+You should see port 67 in the list.  Repeat the process of adding ports for port **53/tcp** (DNS communication with the DHCP servers) and port **647/tcp** (This is for failover messages between DHCP servers). 
+ 
+Now, ensure that the time on both boxes is matched up, as DHCP is time-sensitive and it will cause configuration problems if it's not synced. Run `date` on both DHCP boxes to check this.  
+ 
+### Setup Part I: **Primary** DHCP Server Configuration
+To start, copy a template into the configuration file (note that the version of DHCP should be using the most recent version:
 ```
+cp /usr/share/doc/dhcp-4.2.5/dhcpd.conf.example /etc/dhcp/dhcpd.conf
+```  
+Respond with [Y] to overwrite the file. 
+
+**RESUME WORK HERE**
+
+### Setup Part II: Secondary DHCP Server Configuration
  
 [DHCP Install + Firewall Config Reference](https://www.lisenet.com/2018/configure-dhcp-failover-with-dynamic-dns-on-centos-7/) 
 
