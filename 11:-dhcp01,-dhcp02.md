@@ -49,6 +49,10 @@ cp /usr/share/doc/dhcp-4.2.5/dhcpd.conf.example /etc/dhcp/dhcpd.conf
 ```  
 Respond with [Y] to overwrite the file. 
 
+Open the configuration with a text editor, and start by specifying the domain name, DNS servers, ensuring lease time entries are uncommented, and the `authoritative;` line is uncommented. The document is templated, so just delete the defaults and replace them with the proper context in the same format. 
+ 
+The next step is to update the DHCP range:
+ 
 **RESUME WORK HERE**
 
 ### Setup Part II: Secondary DHCP Server Configuration
