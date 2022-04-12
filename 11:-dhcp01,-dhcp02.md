@@ -1,3 +1,5 @@
+NOTE: Troubleshooting-- redundant DHCP potentially doesn't need OMAPI stuff, still trying to fix configs for redundancy purposes...
+
 ## Initial Access
 Power on the CentOS VM, and ensure that the virtual network adapter is set to the LAN and not the WAN. Wait for the VM to boot, and log in using the default root account.
 ## Network configuration
