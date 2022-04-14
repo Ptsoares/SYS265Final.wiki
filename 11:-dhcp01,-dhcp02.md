@@ -131,6 +131,8 @@ Remember to use `firewall-cmd --reload` to apply changes.
 
 After the configuration has been applied to both machines, you should restart the service `systemctl restart dhcpd`, and then test to see if the failover worked properly by shutting down one of the servers, releasing the IP, and then renewing it. If it works as planned, you should still receive an IP assignment. Once this is the case, power the box back on. (We tested on a Windows machine, in `cmd` the commands are `ipconfig /release` and `ipconfig /renew`.
  
+## Installing Ansible for both DHCP01 & DHCP02
+Installing Ansible on the DHCP boxes is identical to what we did on the Util01 Box. First, we run ```yum update -y``` to make sure everything is up to date. Next, we have to install Pip using ```yum install python3-pip -y```. Now that Pip is installed, we have to update it using ```pip3 install --upgrade pip```. Lastly, we have to install Ansible, with the command ```pip3 install ansible```.
 ### References 
 
 [DHCP Install + Firewall Config Reference](https://www.lisenet.com/2018/configure-dhcp-failover-with-dynamic-dns-on-centos-7/) 
