@@ -135,6 +135,8 @@ After the configuration has been applied to both machines, you should restart th
 Installing Ansible on the DHCP boxes is identical to what we did on the Util01 Box. First, we run ```yum update -y``` to make sure everything is up to date. Next, we have to install Pip using ```yum install python3-pip -y```. Now that Pip is installed, we have to update it using ```pip3 install --upgrade pip```. Lastly, we have to install Ansible, with the command ```pip3 install ansible```.
 ## Setup for Ansible
 Using Vi, we built the path ```/etc/sudoers.d/sys265```. While Vi'd into sys265, we need to add the line ```deployer ALL=(ALL) NOPASSWD: ALL```. Make sure each value is separated with a TAB.
+
+Now that we have everything set up, make sure to have a sudo user named "deployer" using the same password as the other deployer accounts. Now we can move the RSA key from our controller (MGMT02) to our DHCP boxes. Documentation for adding the keypair can be found on [MGMT02](https://github.com/Ptsoares/SYS265Final/wiki/07:-mgmt02#ansible-setup).
 ### References 
 
 [DHCP Install + Firewall Config Reference](https://www.lisenet.com/2018/configure-dhcp-failover-with-dynamic-dns-on-centos-7/) 
