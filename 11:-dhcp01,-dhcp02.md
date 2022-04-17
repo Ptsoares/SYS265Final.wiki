@@ -41,16 +41,8 @@ firewall-cmd --list-all
 You should see port 67 in the list.  Repeat the process of adding ports for port **53/tcp** (DNS communication with the DHCP servers) and port **647/tcp** and **847/tcp** (This is for failover messages between DHCP servers). 
  
 Now, ensure that the time on both boxes is matched up, as DHCP is time-sensitive and it will cause configuration problems if it's not synced. Run `date` on both DHCP boxes to check this.  
- 
-### Setup Part I: **General** DHCP Server Configuration (both DHCP Servers):
- 
-In order for DHCP to have failover, you must first configure DHCP in the standard manner on both boxes. The following image provides the format necessary to configure `dhcpd.conf` (located in `etc/dhcp/dhcpd.conf`):
- 
-![image](https://user-images.githubusercontent.com/71037439/162866740-59fe6aba-6440-459b-95b6-8b28a5eb7c16.png)
-
-This of course needs to be modified, adjusting to the proper network information-- all IPs, the time zone, and the domain name should all be changed accordingly. 
- 
-### Setup Part II: Primary DHCP Server Configuration 
+  
+### Setup Part I: Primary DHCP Server Configuration 
   
 The primary and secondary DHCP servers require slightly different declaration blocks in order for them to work properly. This section focuses on the **PRIMARY** DHCP server, so all of the directions until part III should be done on whichever box you assign the primary role.  
  
@@ -66,7 +58,7 @@ It is _vital_ to understand that this is not the same for the secondary server, 
  
 Once you've finished, save and close the file.
 
-### Setup Part III: Secondary DHCP Server Configuration 
+### Setup Part II: Secondary DHCP Server Configuration 
  
 Repeat the process outlined in part II **except** make sure to use the format of the image **below** instead since certain entries are omitted from this relative to the primary server: 
  
