@@ -16,7 +16,7 @@ On mgmt01, navigate to the Server Manager and right-click on "ad01". Select "DNS
 After networking both of the CentOS machines, DHCP needs to be installed-- the config will be adjusted on both machines to provide failover services in the event that a machine goes down. Running as an elevated user, use yum to install the firewall, enable it, and check to see if the firewalld service is running-- if so, open the DHCP port to allow communication. These commands should be run in exactly the same way (until noted otherwise) on both boxes:
  
 ``` 
-yum install dhcpd
+yum install dhcp
 ```  
 Enable the service so it doesn't need to be manually started after each reboot:
 ``` 
