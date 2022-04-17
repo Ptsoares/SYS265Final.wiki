@@ -91,3 +91,4 @@ Now that we have everything set up, make sure to have a sudo user named "deploye
 [Additional Documentation](https://stevendiver.com/2020/02/21/isc-dhcp-failover-configuration/)
 
 ## RVTM 2
+[Redundant DHCP](https://drive.google.com/file/d/1o1uyMUclQhE0Eluf-4Z3OiG61uUHhxqW/view)
