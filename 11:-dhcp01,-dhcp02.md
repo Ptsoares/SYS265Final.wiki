@@ -40,22 +40,13 @@ List the firewall rules to check if the port was added:
 ```
 firewall-cmd --list-all
 ``` 
-You should see port 67 in the list.  Repeat the process of adding ports for port **53/tcp** (DNS communication with the DHCP servers) and port **647/tcp** (This is for failover messages between DHCP servers). 
+You should see port 67 in the list.  Repeat the process of adding ports for port **53/tcp** (DNS communication with the DHCP servers) and port **647/tcp** and **847/tcp** (This is for failover messages between DHCP servers). 
  
 Now, ensure that the time on both boxes is matched up, as DHCP is time-sensitive and it will cause configuration problems if it's not synced. Run `date` on both DHCP boxes to check this.  
  
 ### Setup Part I: **General** DHCP Server Configuration (both DHCP Servers):
-To start, copy a template into the configuration file (note that the version of DHCP should be using the most recent version:
-```
-cp /usr/share/doc/dhcp-4.2.5/dhcpd.conf.example /etc/dhcp/dhcpd.conf
-```  
-Respond with [Y] to overwrite the file. 
-
-Open the configuration with a text editor, and start by specifying the domain name and DNS servers, ensuring lease time entries are uncommented, and the `authoritative;` line is uncommented. The document is templated, so just delete the defaults and replace them with the proper context in the same format. 
  
-The next step is to update the DHCP range:
- 
-In order for DHCP to have failover, you must first configure DHCP in the standard manner on both boxes. The following image provides the format necessary to configure `dhcpd.conf`:
+In order for DHCP to have failover, you must first configure DHCP in the standard manner on both boxes. The following image provides the format necessary to configure `dhcpd.conf` (located in `etc/dhcp/dhcpd.conf`):
  
 ![image](https://user-images.githubusercontent.com/71037439/162866740-59fe6aba-6440-459b-95b6-8b28a5eb7c16.png)
 
@@ -71,64 +62,20 @@ vi /etc/dhcp/dhcpd.conf
 ```
 Append the declaration block below the subnet configuration, and, as with the subnet block, follow the image format below, adjusting the hostnames/IPs as you go:  
 
-![image](https://user-images.githubusercontent.com/71037439/162867812-63d72046-01df-4672-abe4-519c30e3f171.png)
+![Capture01-04-17-2022](https://user-images.githubusercontent.com/71037439/163725958-8d0f8eba-f706-4e70-90cf-c8f9c90707c6.PNG)
 
 It is _vital_ to understand that this is not the same for the secondary server, ensure that you refer to the correct image when setting up the failover blocks on each machine. 
  
 Once you've finished, save and close the file.
 
-Use `firewalld` to add port 519 and 520 to the rules, so that communication is allowed:
- 
-```
-firewall-cmd --add-port=519/tcp --zone=public --permanent
-```   
-```
-firewall-cmd --add-port=520/tcp --zone=public --permanent
-```  
- 
-Remember to use `firewall-cmd --reload` to apply changes.
-
 ### Setup Part III: Secondary DHCP Server Configuration 
  
 Repeat the process outlined in part II **except** make sure to use the format of the image **below** instead since certain entries are omitted from this relative to the primary server: 
  
-![image](https://user-images.githubusercontent.com/71037439/162868325-101a5f91-c490-4c32-87a1-e82a467f28d3.png)
- 
-Once you've saved and quit out of the secondary DHCP server configuration file, the last step to setting up failover services for DHCP is to add peer references to each subnet and then configure OMAPI before testing the failover. 
- 
-### Adding Peer References (BOTH BOXES): 
-  
-Below is an image of the formatting that needs to be added to **both** configuration files for the DHCP subnets. Add the red highlighted section to the entries, adjusting the range to match what DHCP is covering:
+![Capture02-04-17-2022](https://user-images.githubusercontent.com/71037439/163725997-558b3388-5a64-4a9d-8cf7-88a81ab0e625.PNG)
 
-![capture01-04-11-2022](https://user-images.githubusercontent.com/71037439/162868986-3de602cb-8166-49db-b60d-dea7f2198a2a.PNG)
+Save and quit out of the secondary DHCP server configuration file.
  
-Don't forget to write and quit out of the file when you are finished. 
-
-### Configuring OMAPI (ALSO ON BOTH BOXES):
-  
-OMAPI (Object Management Application Programming Interface) is used for ISC (Internet Systems Consortium) DHCP servers. In order for this remote management system to run, you need to configure the service and add a secret key (which can be generated randomly, as shown below). 
- 
-Before appending another block into the `dhcpd.conf` file, you will need to generate the secret key. This key will be used in both of the boxes so that they can communicate properly. 
-  
-To generate the key, run the following command:
-```
-dnssec-keygen -a HMAC-MD5 -b 512 -n USER DHCP_OMAPI
-``` 
- 
-If the command above doesn't run because BIND is not installed, use `yum install bind`. 
-
-It is highly recommended that the output is saved to a file and then sent to the other box using SCP. Once the secret key is available on both machines, follow the image below with regards to formatting. Replace the highlighted information with the secret key you just generated. Append this information in a block underneath everything that has been written so far in `dhcpd.conf`. 
- 
-![Capture02-04-11-2022](https://user-images.githubusercontent.com/71037439/162871312-03bf563d-f078-451f-9a31-4ff5e6ab2687.PNG)
-  
-Use `firewalld` to add port 7911 to the rules, so that OMAPI communication is allowed:
- 
-```
-firewall-cmd --add-port=7911/tcp --zone=public --permanent
-```  
- 
-Remember to use `firewall-cmd --reload` to apply changes.
-
 After the configuration has been applied to both machines, you should restart the service `systemctl restart dhcpd`, and then test to see if the failover worked properly by shutting down one of the servers, releasing the IP, and then renewing it. If it works as planned, you should still receive an IP assignment. Once this is the case, power the box back on. (We tested on a Windows machine, in `cmd` the commands are `ipconfig /release` and `ipconfig /renew`.
  
 ## Installing Ansible for both DHCP01 & DHCP02
