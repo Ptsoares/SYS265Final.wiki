@@ -7,7 +7,10 @@ Running the command `hostname` will show you the current hostname (`ubuntu` by d
  
 `hostname <hostname>` will set the hostname of the machine. (make sure to follow the naming convention of the network, in this case, "docker01")
 
-After setting the hostname, it is time to set up the network configuration file. Enter into the Netplan directory with: `cd /etc/netplan` 
+After setting the hostname, it is time to set up the network configuration file. Enter into the Netplan directory with: 
+```
+cd /etc/netplan
+``` 
 
 `vi 99-config.yaml` will create a config file. It is important to know that the information provided in the screenshot below is meant to demonstrate formatting, and the adapter, as well as IPs, will need to be adjusted for the context of the user. Spacing is critically important in this document. 
   
