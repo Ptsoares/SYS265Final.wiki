@@ -21,6 +21,38 @@ Once the file is appropriately filled out, make sure to save the file, and then 
 On mgmt01, navigate to the Server Manager and right-click on "ad01". Select "DNS Manager", and then select the domain in the sidebar. In the large window, right-click in a blank area and select "Add an A (AAAA) record". In the window that populates, enter the hostname in the first entry box, and the IP further down. Ensure that the checkbox is selected to create an associated PTR record before saving the changes. Click "done" when finished adding hosts. 
 
 ## Installing Docker
+In order to install docker onto an Ubuntu machine, there are a handful of commands that need to be run prior. 
+
+Update packages and install additional necessary packages:
+```
+sudo apt update
+```
+```
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
+```
+Next, add the public GPG key to your box for Docker:
+```
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+```
+Add the Docker repo:
+```
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+```
+Check you are going to install from the Docker repo and not the Ubuntu one:
+```
+apt-cache policy docker-ce
+```
+The output should show a Docker URL. Now, you can install Docker, then check to see if it is running properly:
+```
+sudo apt install docker-ce
+```
+```
+sudo systemctl status docker
+```
+```
+docker --version
+```
+
 [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
 
 ## RVTM 7
