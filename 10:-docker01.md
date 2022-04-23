@@ -49,6 +49,7 @@ sudo apt install docker-ce
 ```
 sudo systemctl status docker
 ```
+If the following command provides the version number, you can confirm that Docker is installed on the system.
 ```
 docker --version
 ```
