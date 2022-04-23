@@ -53,6 +53,10 @@ If the following command provides the version number, you can confirm that Docke
 ```
 docker --version
 ```
+One of the best ways to confirm that Docker is running properly is to run the following command: you should get an output similar to "Hello from Docker!"
+```
+docker run hello-world
+```
 
 [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
 
