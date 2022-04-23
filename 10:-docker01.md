@@ -58,6 +58,27 @@ One of the best ways to confirm that Docker is running properly is to run the fo
 docker run hello-world
 ```
 
+Run the command `adduser` followed by the desired username. You'll be prompted to enter and re-type a password. Write this down somewhere so you don't forget it. There will be a few additional prompts, follow and apply as needed.
+
+To add the user to the sudo group, run the command 
+```
+usermod -aG sudo username
+``` 
+"username" is the username of the user.
+
+Once you've created the user, add the user to the sudo and docker groups (USER should be replaced with the username):
+```
+sudo usermod -aG sudo USER
+```
+```
+sudo usermod -aG docker USER
+```
+To confirm that the groups were applied to the user, run the following commands:
+```
+sudo su - USER
+```
+Login with the appropriate password, and run `groups` in the console. This should return the groups that the USER is a member of.
+
 [Reference](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
 
 ## RVTM 7
