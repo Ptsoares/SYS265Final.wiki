@@ -140,6 +140,7 @@ vi /var/lib/docker/volumes/<VOLUME_NAME>/_data/index.html
 ```
 Below are references to the tutorials for Docker: 
 
-[Reference](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04)
+[Reference](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04) 
+
 [Reference](https://linuxways.net/ubuntu/how-to-install-docker-in-ubuntu-20-04-and-run-nginx-container/)
 ## RVTM 7
