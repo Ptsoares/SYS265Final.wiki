@@ -110,7 +110,7 @@ docker volume create nginx-data
 ```
 The name of this volume should be the same as the container name that it is attached to, it will make things more straightforward.  
  
-To see the volume information, such as the mount point, run the following:
+To see the volume information, such as the mount point, run the following ([Here](https://github.com/Ptsoares/SYS265Final/blob/main/nginxVolume.html) is an example of that output from our environment):
 ```
 docker volume inspect nginx-data
 ``` 
