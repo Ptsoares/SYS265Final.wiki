@@ -56,7 +56,7 @@ Append the declaration block below the subnet configuration, and, as with the su
 
 It is _vital_ to understand that this is not the same for the secondary server, ensure that you refer to the correct image when setting up the failover blocks on each machine. 
  
-Once you've finished, save and close the file.
+Once you've finished, save and close the file. ([Here](https://github.com/Ptsoares/SYS265Final/blob/main/primaryDHCP.conf) is a link to our primary config)
 
 ### Setup Part II: Secondary DHCP Server Configuration 
  
@@ -64,7 +64,7 @@ Repeat the process outlined in part II **except** make sure to use the format of
  
 ![Capture02-04-17-2022](https://user-images.githubusercontent.com/71037439/163725997-558b3388-5a64-4a9d-8cf7-88a81ab0e625.PNG)
 
-Save and quit out of the secondary DHCP server configuration file.
+Save and quit out of the secondary DHCP server configuration file. ([Here](https://github.com/Ptsoares/SYS265Final/blob/main/secondaryDHCP.conf) is a link to our secondary config)
  
 After the configuration has been applied to both machines, you should restart the service `systemctl restart dhcpd`, and then test to see if the failover worked properly by shutting down one of the servers, releasing the IP, and then renewing it. If it works as planned, you should still receive an IP assignment. Once this is the case, power the box back on. (We tested on a Windows machine, in `cmd` the commands are `ipconfig /release` and `ipconfig /renew`.
  
