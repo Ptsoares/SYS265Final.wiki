@@ -12,7 +12,7 @@ After setting the hostname, it is time to set up the network configuration file.
 cd /etc/netplan
 ``` 
 
-`vi 99-config.yaml` will create a config file. It is important to know that the information provided in the screenshot below is meant to demonstrate formatting, and the adapter, as well as IPs, will need to be adjusted for the context of the user. Spacing is critically important in this document. 
+`vi 99-config.yaml` will create a config file. It is important to know that the information provided in the screenshot below is meant to demonstrate formatting, and the adapter, as well as IPs, will need to be adjusted for the context of the user. Spacing is critically important in this document. [Here](https://github.com/Ptsoares/SYS265Final/blob/main/dockerNetplan.yaml) is our config file, as an example.
   
 ![image](https://user-images.githubusercontent.com/71037439/162591249-4157cf36-e366-4928-b565-83e6f92fdba8.png) 
 
