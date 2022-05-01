@@ -12,4 +12,6 @@ This project was completed jointly by Max Braylyan, Micah Kezar, and Parker Soar
 
 [Milestone02](https://drive.google.com/file/d/19oWh39HoiHqEKShXm3ZLuAQLtUo_qPlc/view?usp=sharing)
 
+[Milestone03](https://drive.google.com/file/d/1cKFZuVZCrc4zTZpI6eASbhApufXqUWii/view?usp=sharing)
+
 
